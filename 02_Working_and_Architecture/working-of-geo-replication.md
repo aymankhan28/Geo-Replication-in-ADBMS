@@ -1,49 +1,35 @@
-# Working of Geo-Replication
+## Working of Geo-Replication
 
-Geo-replication works by maintaining copies of database information across multiple geographical locations. Changes made to the database are transferred to other locations using a replication mechanism.
+Geo-replication works by maintaining copies of a primary database across multiple geographically distributed locations. The process takes place through the following steps:
 
-## Step-by-Step Working
+**Step 1: Data Creation or Modification**
 
-**Step 1: User Request**
+When a user or application performs an operation such as inserting, updating, or deleting data, the request is sent to the primary database located in the United States.
 
-A user sends a request to an application, such as making a payment or placing an order.
+**Step 2: Transaction Processing**
 
-**Step 2: Primary Database**
-
-The application sends the request to the primary database, which processes the transaction.
+The primary database processes the transaction and stores the changes. It acts as the main source of data for the replica databases.
 
 **Step 3: Data Replication**
 
-After a successful update, the changes are transferred to replica databases located in other geographical regions.
+After processing the transaction, the changes are transmitted to the replica databases located in the United Kingdom, Singapore, Brazil, South Africa, and Australia.
 
-**Step 4: Replica Synchronization**
+**Step 4: Updating Replica Databases**
 
-The replica databases apply the received changes to maintain their copies of the data. The timing depends on the replication strategy.
+Each replica receives the changes and applies them to its local database. This keeps the replicas updated with the primary database. Depending on the replication method, updates may reach replicas immediately or after a short delay.
 
-**Step 5: User Access**
+**Step 5: Read Operations**
 
-Users may access an appropriate nearby replica for read operations, depending on the consistency requirements.
+Users and applications in different regions may retrieve data from nearby replica databases instead of always accessing the primary database. This can reduce read latency and distribute the workload, depending on the system configuration.
 
-**Step 6: Failure Handling**
+**Step 6: Failure Handling and Recovery**
 
-If the primary database or its location fails, another eligible replica may be promoted to handle database operations through a failover process.
+If the primary database becomes unavailable, the system can initiate a failover process. An eligible replica can be promoted as the new primary database, and application traffic can be redirected to it. When the original primary becomes available again, it can be synchronized with the new primary according to the recovery procedure.
 
-## Example
+### Example
 
-Consider an organization with three database locations:
+Suppose an e-commerce company operates in the United States, the United Kingdom, Singapore, Brazil, South Africa, and Australia.
 
-- Mumbai – Primary Database
-- Delhi – Replica Database
-- Bengaluru – Replica Database
+When a customer places an order, the order information is stored in the primary database in the United States. The changes are then replicated to the databases in the other countries. Customers and applications in different regions may access nearby replicas for suitable read operations.
 
-When a customer updates their account information in Mumbai, the change is replicated to Delhi and Bengaluru.
-
-If Mumbai becomes unavailable, the organization can activate an appropriate replica, subject to recovery and consistency checks.
-
-## Important Note
-
-Geo-replication does not automatically guarantee zero data loss or immediate consistency. These properties depend on the replication configuration, acknowledgment policy, failure handling, and database technology.
-
-## Conclusion
-
-Geo-replication provides a mechanism for distributing database copies across different locations, helping organizations improve availability and recover from failures.
+This helps the company maintain geographically distributed copies of its data, improve read performance, and support disaster recovery.
